@@ -1,13 +1,14 @@
+import { useStudents } from "../context/StudentContext";
 import type { student } from "../types/student";
 import CourseTag from "./CourseTag";
 import StatBadge from "./StatBadge";
 
-interface StudentCardProps extends student{
-    isFavorite: boolean;
-    onToggleFavorite: (id: number) => void;
-}
+interface StudentCardProps extends student{}
 
-export default function StudentCard({name, id, avatar, gpa, major, credits, courses, isFavorite, onToggleFavorite}: StudentCardProps ){
+export default function StudentCard({name, id, avatar, gpa, major, credits, courses}: StudentCardProps ){
+    const {favoriteIds, toggleFavorite, removeStudent} = useStudents();
+
+    const isFavorite = favoriteIds.includes(id);
 
     return(
         <div className="student-card" >
@@ -19,9 +20,6 @@ export default function StudentCard({name, id, avatar, gpa, major, credits, cour
                     <p>Student ID: {id}</p>
                     <p>{major}</p>
                 </div>
-                <button className={`favorite-button ${isFavorite ? "favorited" : ""}`} onClick={()=> onToggleFavorite(id)}>
-                    {isFavorite ? "favorited" : "Add favorite"}
-                </button>
                 <div className="student-stats">
                     <StatBadge label="GPA" value={gpa}></StatBadge>
                     <StatBadge label="Credits" value={credits}></StatBadge>
@@ -34,6 +32,17 @@ export default function StudentCard({name, id, avatar, gpa, major, credits, cour
                         ))}
                     </div>
                 </div>
+                <div className="student-action">
+                    <button className={`favorite-btn ${isFavorite ? "favorited" : ""}`} onClick={() => toggleFavorite(id)}>
+                        {isFavorite ? "Favorited" : "Add favorite"}
+                    </button>
+                    <button className="remove-btn" onClick={()=>{
+                        if(window.confirm(`Remove ${name} from dashboard`)){
+                            removeStudent(id);
+                        }
+                    }}>Remove Student</button>
+                </div>
+
             </div>
         </div>
     );

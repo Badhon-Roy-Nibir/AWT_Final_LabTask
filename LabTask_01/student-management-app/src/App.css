@@ -1,203 +1,228 @@
 
-/* ==============================
+/* ================================
    MAIN APP
 ================================ */
 
 .app {
-  width: 100%;
   min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--page-bg);
+  color: var(--body-color);
+  transition: background 0.25s ease;
 }
 
 .dashboard-container {
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1250px;
   margin: 0 auto;
-  padding: 32px;
+  padding: 35px 25px;
 }
 
-
-/* ==============================
+/* ================================
    DASHBOARD HEADER
 ================================ */
 
 .dashboard-header {
-  background: var(--card-bg);
-  border-bottom: 1px solid var(--border);
-  padding: 28px 40px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 24px 5%;
   box-shadow: var(--shadow);
 }
 
-.header-content h1 {
-  font-size: 32px;
-  color: var(--text-h);
-  margin-bottom: 6px;
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-.header-content p {
-  color: var(--text);
-  font-size: var(--font-normal);
+.dashboard-header h1 {
+  font-size: 30px;
+  color: var(--heading-color);
+  margin-bottom: 5px;
+}
+
+.dashboard-header p {
+  color: var(--muted-color);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
 }
 
 .favorite-count {
-  margin-top: 12px;
-  font-size: 16px;
-  color: var(--accent);
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-weight: 600;
 }
+
+.theme-toggle {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--primary-hover);
+}
+
+/* Navigation */
 
 .navbar {
   display: flex;
-  gap: 28px;
-  margin-top: 24px;
+  gap: 25px;
+  margin-top: 22px;
   flex-wrap: wrap;
 }
 
 .navbar a {
-  color: var(--text);
-  font-weight: 500;
-  transition: color 0.2s;
+  color: var(--primary);
+  font-weight: 600;
+  transition: 0.2s ease;
 }
 
 .navbar a:hover {
-  color: var(--accent);
+  color: var(--primary-hover);
 }
 
-
-/* ==============================
-   DASHBOARD OVERVIEW
+/* ================================
+   OVERVIEW SECTION
 ================================ */
 
 .overview {
-  margin-bottom: 35px;
+  background: var(--surface);
+  padding: 25px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 25px;
 }
 
-.overview h2,
-.students-section h2,
-.filter-section h2 {
+.overview h2 {
   margin-bottom: 20px;
 }
 
 .overview-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 18px;
 }
 
-
-/* ==============================
-   STAT BADGE
+/* ================================
+   STAT BADGES
 ================================ */
 
 .stat-badge {
+  background: var(--primary-light);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 22px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  transition: transform 0.2s;
-}
-
-.stat-badge:hover {
-  transform: translateY(-3px);
+  gap: 6px;
 }
 
 .stat-label {
-  color: var(--text);
-  font-size: var(--font-sm);
+  font-size: 14px;
+  color: var(--muted-color);
 }
 
 .stat-value {
-  color: var(--accent);
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 700;
+  color: var(--primary);
 }
 
-
-/* ==============================
+/* ================================
    FILTER SECTION
 ================================ */
 
 .filter-section {
-  margin-bottom: 35px;
-  padding: 24px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 25px;
+  border: 1px solid var(--border-color);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
 }
 
+.filter-section h2 {
+  margin-bottom: 18px;
+}
 
-/* ==============================
-   SEARCH BAR
-================================ */
+/* Search bar */
 
 .search-container {
-  margin: 15px 0 20px;
+  width: 100%;
 }
 
 .search-input {
   width: 100%;
-  max-width: 550px;
-  padding: 13px 16px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--text-h);
-  font-size: var(--font-normal);
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.search-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-bg);
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--input-bg);
+  color: var(--body-color);
+  transition: 0.2s ease;
 }
 
 .search-input::placeholder {
-  color: var(--text);
+  color: var(--muted-color);
 }
 
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
 
-/* ==============================
-   SORT CONTROLS
-================================ */
+/* Sort controls */
 
 .sort-controls {
   display: flex;
-  gap: 10px;
+  gap: 12px;
+  margin-top: 18px;
   flex-wrap: wrap;
 }
 
 .sort-controls button {
   padding: 10px 18px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: var(--bg);
-  color: var(--text);
-  font-weight: 500;
-  transition: all 0.2s;
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 600;
+  transition: 0.2s ease;
 }
 
 .sort-controls button:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: var(--primary-light);
 }
 
 .sort-controls button.active {
-  background: var(--accent);
-  color: white;
-  border-color: var(--accent);
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
 }
 
-
-/* ==============================
+/* ================================
    STUDENT SECTION
 ================================ */
 
 .students-section {
-  margin-top: 30px;
+  margin-bottom: 35px;
+}
+
+.students-section > h2 {
+  margin-bottom: 22px;
 }
 
 .student-grid {
@@ -206,35 +231,31 @@
   gap: 22px;
 }
 
-
-/* ==============================
+/* ================================
    STUDENT CARD
 ================================ */
 
 .student-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
+  background: var(--surface);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius);
   padding: 24px;
   box-shadow: var(--shadow);
-  transition: transform 0.25s, box-shadow 0.25s;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .student-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(170, 59, 255, 0.12);
+  box-shadow: 0 9px 24px rgba(37, 99, 235, 0.12);
 }
 
-
-/* ==============================
-   STUDENT INFORMATION
-================================ */
+/* Student information */
 
 .student-info {
   display: flex;
   align-items: center;
-  gap: 18px;
-  margin-bottom: 20px;
+  gap: 17px;
+  margin-bottom: 22px;
 }
 
 .student-avatar {
@@ -242,78 +263,39 @@
   height: 75px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--accent-bg);
+  border: 3px solid var(--border-color);
 }
 
 .student-info h2 {
-  font-size: 19px;
+  font-size: 20px;
   margin-bottom: 5px;
 }
 
 .student-info p {
-  font-size: 13px;
-  color: var(--text);
-  margin-top: 3px;
+  color: var(--muted-color);
+  font-size: 14px;
 }
 
-
-/* ==============================
-   FAVORITE BUTTON
-================================ */
-
-.favorite-btn {
-  padding: 9px 14px;
-  margin-bottom: 18px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-
-.favorite-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.favorite-btn.favorited {
-  background: rgba(220, 38, 38, 0.1);
-  color: var(--danger);
-  border-color: rgba(220, 38, 38, 0.3);
-}
-
-
-/* ==============================
-   STUDENT STATS
-================================ */
+/* Student statistics */
 
 .student-stats {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   margin-bottom: 22px;
 }
 
-.student-stats .stat-badge {
-  flex: 1;
-  padding: 14px;
-  box-shadow: none;
-  background: var(--bg);
-}
-
-.student-stats .stat-value {
-  font-size: 21px;
-}
-
-
-/* ==============================
-   COURSE TAGS
+/* ================================
+   COURSES
 ================================ */
+
+.courses-section {
+  margin-bottom: 20px;
+}
 
 .courses-section h4 {
   margin-bottom: 12px;
-  color: var(--text-h);
+  color: var(--heading-color);
 }
 
 .course-list {
@@ -323,111 +305,220 @@
 }
 
 .course-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 13px;
+  display: inline-block;
+  padding: 7px 12px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  color: #292333;
+  color: #1e3a8a;
 }
 
-
-/* ==============================
-   LOADING SPINNER
+/* ================================
+   STUDENT ACTION BUTTONS
 ================================ */
 
-.loading-container {
+.student-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.favorite-btn,
+.remove-btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.favorite-btn {
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--border-color);
+}
+
+.favorite-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.favorite-btn.favorited {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.remove-btn {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid var(--border-color);
+}
+
+.remove-btn:hover {
+  opacity: 0.8;
+}
+
+/* ================================
+   ADD STUDENT FORM
+================================ */
+
+.add-student-section {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-top: 35px;
+  margin-bottom: 35px;
+  box-shadow: var(--shadow);
+}
+
+.add-student-section h2 {
+  margin-bottom: 8px;
+}
+
+.form-description {
+  color: var(--muted-color);
+  margin-bottom: 25px;
+}
+
+.student-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.form-group {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  padding: 60px 20px;
+  gap: 8px;
 }
 
-.loading-container p {
-  color: var(--text);
+.form-group label {
+  color: var(--heading-color);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.student-form input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--body-color);
+  transition: 0.2s ease;
+}
+
+.student-form input::placeholder {
+  color: var(--muted-color);
+}
+
+.student-form input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--muted-color);
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Submit button */
+
+.submit-btn {
+  grid-column: 1 / -1;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
   font-size: 15px;
+  font-weight: 700;
+  transition: 0.2s ease;
 }
 
-.spinner {
-  width: 45px;
-  height: 45px;
-  border: 5px solid var(--border);
-  border-top: 5px solid var(--accent);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+.submit-btn:hover {
+  background: var(--primary-hover);
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+/* ================================
+   SUCCESS NOTIFICATION
+================================ */
+
+.success-notification {
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  border: 1px solid var(--success-border);
+  border-radius: 9px;
+  background: var(--success-bg);
+  color: var(--success-text);
+  font-weight: 600;
 }
 
-
-/* ==============================
-   NO SEARCH RESULTS
+/* ================================
+   NO RESULTS
 ================================ */
 
 .no-results {
-  padding: 35px;
+  padding: 30px;
   text-align: center;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
+  background: var(--surface);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius);
-  color: var(--text);
+  color: var(--muted-color);
 }
 
-
-/* ==============================
+/* ================================
    RESPONSIVE DESIGN
 ================================ */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+  .student-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
+@media (max-width: 768px) {
   .dashboard-container {
-    padding: 20px;
+    padding: 25px 16px;
   }
 
   .dashboard-header {
-    padding: 24px 20px;
+    padding: 20px;
   }
 
-  .header-content h1 {
-    font-size: 26px;
+  .header-content {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .overview-stats {
     grid-template-columns: 1fr;
   }
 
-  .student-grid {
+  .student-form {
     grid-template-columns: 1fr;
   }
 
-  .navbar {
-    gap: 18px;
-  }
-
-  .filter-section {
-    padding: 18px;
+  .submit-btn {
+    grid-column: auto;
   }
 }
 
 @media (max-width: 480px) {
-
-  .dashboard-container {
-    padding: 14px;
-  }
-
   .student-card {
     padding: 17px;
   }
 
   .student-info {
-    gap: 12px;
+    align-items: flex-start;
   }
 
   .student-avatar {
@@ -435,15 +526,21 @@
     height: 60px;
   }
 
-  .student-stats {
-    flex-direction: column;
-  }
-
   .sort-controls button {
-    flex: 1 1 100%;
+    flex: 1;
+    padding: 10px;
+    font-size: 13px;
   }
 
-  .search-input {
-    max-width: 100%;
+  .navbar {
+    gap: 15px;
+  }
+
+  .add-student-section {
+    padding: 18px;
+  }
+
+  .student-actions button {
+    flex: 1;
   }
 }

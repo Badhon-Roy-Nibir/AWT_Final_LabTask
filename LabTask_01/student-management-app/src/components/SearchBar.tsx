@@ -1,10 +1,8 @@
-interface SearchBarProps{
-    searchQuery: string;
-    setSearchQuery: (query: string)=>void;
+import { useStudents } from "../context/StudentContext";
 
-}
 
-export default function SearchBar({searchQuery, setSearchQuery}: SearchBarProps){
+export default function SearchBar(){
+    const {searchQuery, setSearchQuery} = useStudents();
     return(
         <div className="search-container">
             <input type="text" placeholder="search by student name or major" value={searchQuery}

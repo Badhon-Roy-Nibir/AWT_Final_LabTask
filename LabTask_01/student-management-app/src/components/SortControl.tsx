@@ -1,9 +1,8 @@
-interface SortControlProps{
-    sortOrder: string;
-    setSortOrder: (order: string)=>void;
+import { useStudents } from "../context/StudentContext";
 
-}
-export default function SortControls({sortOrder, setSortOrder}: SortControlProps){
+
+export default function SortControls(){
+    const {sortOrder, setSortOrder} = useStudents();
     return (
         <div className="sort-controls">
             <button className={sortOrder === "default" ? "active" : ""} onClick={()=>setSortOrder("default")}>Default</button>
