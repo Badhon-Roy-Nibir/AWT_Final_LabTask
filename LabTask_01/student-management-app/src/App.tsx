@@ -1,6 +1,12 @@
+import { useState, useEffect } from "react";
+
 import DashboardHeader from "./components/DashboardHeader";
 import StudentCard from "./components/StudentCard";
 import StatBadge from "./components/StatBadge";
+import SearchBar from "./components/SearchBar";
+import SortControls from "./components/SortControl";
+
+import { studentData } from "./data/students";
 
 import type { student } from "./types/student";
 
@@ -8,66 +14,96 @@ import "./App.css";
 
 function App() {
 
-    const students: student[] = [
+    const [students, setStudents] = useState<student[]>([]);
 
-        {
-            id: 101,
-            name: "Rahim Ahmed",
-            avatar: "https://i.pravatar.cc/150?img=12",
-            gpa: 3.85,
-            major: "Computer Science",
-            credits: 90,
-            courses: [
-                { name: "React JS", color: "#dbeafe" },
-                { name: "Database", color: "#dcfce7" },
-                { name: "Networking", color: "#fef3c7" }
-            ]
-        },
+    const [loading, setLoading] = useState<boolean>(true);
 
-        {
-            id: 102,
-            name: "Karim Hasan",
-            avatar: "https://i.pravatar.cc/150?img=13",
-            gpa: 3.65,
-            major: "Software Engineering",
-            credits: 85,
-            courses: [
-                { name: "Java", color: "#fce7f3" },
-                { name: "Spring Boot", color: "#dcfce7" }
-            ]
-        },
+    const [searchQuery, setSearchQuery] = useState<string>("");
 
-        {
-            id: 103,
-            name: "Nusrat Jahan",
-            avatar: "https://i.pravatar.cc/150?img=44",
-            gpa: 3.92,
-            major: "Data Science",
-            credits: 96,
-            courses: [
-                { name: "Python", color: "#dbeafe" },
-                { name: "Machine Learning", color: "#fef3c7" }
-            ]
-        },
+    const [sortOrder, setSortOrder] = useState<string>("default");
 
-        {
-            id: 104,
-            name: "Sadia Islam",
-            avatar: "https://i.pravatar.cc/150?img=47",
-            gpa: 3.75,
-            major: "Information Technology",
-            credits: 88,
-            courses: [
-                { name: "Cyber Security", color: "#fce7f3" },
-                { name: "Cloud Computing", color: "#dcfce7" }
-            ]
+    const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
+
+
+    useEffect(() => {
+
+        const timer = setTimeout(() => {
+
+            setStudents(studentData);
+
+            setLoading(false);
+
+        }, 1500);
+
+        return () => clearTimeout(timer);
+
+    }, []);
+
+
+    const toggleFavorite = (id: number) => {
+
+        setFavoriteIds((previousFavorites) => {
+
+            if (previousFavorites.includes(id)) {
+
+                return previousFavorites.filter(
+                    (favoriteId) => favoriteId !== id
+                );
+
+            }
+
+            return [...previousFavorites, id];
+
+        });
+
+    };
+
+
+    const filteredStudents = students.filter((student) => {
+
+        const query = searchQuery.toLowerCase().trim();
+
+        return (
+            student.name.toLowerCase().includes(query) ||
+            student.major.toLowerCase().includes(query)
+        );
+
+    });
+
+
+    const sortedStudents = [...filteredStudents].sort((a, b) => {
+
+        if (sortOrder === "name") {
+
+            return a.name.localeCompare(b.name);
+
         }
 
-    ];
+        if (sortOrder === "gpa") {
 
-    const averageGPA =
-        students.reduce((total, student) => total + student.gpa, 0)
-        / students.length;
+            return b.gpa - a.gpa;
+
+        }
+
+        return 0;
+
+    });
+
+
+    useEffect(() => {
+
+        document.title =
+            `Dashboard — ${sortedStudents.length} Students`;
+
+    }, [sortedStudents.length]);
+
+
+    const averageGPA = students.length > 0
+        ? students.reduce(
+            (total, student) => total + student.gpa, 0
+        ) / students.length
+        : 0;
+
 
     return (
 
@@ -76,9 +112,13 @@ function App() {
             <DashboardHeader
                 title="Student Dashboard"
                 tagline="Manage students and academic performance"
+                favoriteCount={favoriteIds.length}
             />
 
+
             <main className="dashboard-container" id="home">
+
+
 
                 <section className="overview">
 
@@ -97,33 +137,73 @@ function App() {
                         />
 
                         <StatBadge
-                            label="Total Credits"
-                            value={students.reduce(
-                                (total, student) => total + student.credits,
-                                0
-                            )}
+                            label="Total Favorites"
+                            value={favoriteIds.length}
                         />
 
                     </div>
 
                 </section>
 
+
+
+                <section className="filter-section">
+
+                    <h2>Find Students</h2>
+
+                    <SearchBar
+                        searchQuery={searchQuery}
+                        setSearchQuery={setSearchQuery}
+                    />
+
+                    <SortControls
+                        sortOrder={sortOrder}
+                        setSortOrder={setSortOrder}
+                    />
+
+                </section>
+
+
+
                 <section className="students-section" id="students">
 
-                    <h2>Our Students</h2>
+                    <h2>Our Students ({sortedStudents.length})</h2>
 
-                    <div className="student-grid">
 
-                        {students.map((student) => (
+                    {loading ? (
 
-                            <StudentCard
-                                key={student.id}
-                                {...student}
-                            />
+                        <div className="loading-container">
 
-                        ))}
+                            <div className="spinner"></div>
 
-                    </div>
+                            <p>Loading students...</p>
+
+                        </div>
+
+                    ) : sortedStudents.length === 0 ? (
+
+                        <p className="no-results">
+                            No students found!
+                        </p>
+
+                    ) : (
+
+                        <div className="student-grid">
+
+                            {sortedStudents.map((student) => (
+
+                                <StudentCard
+                                    key={student.id}
+                                    {...student}
+                                    isFavorite={favoriteIds.includes(student.id)}
+                                    onToggleFavorite={toggleFavorite}
+                                />
+
+                            ))}
+
+                        </div>
+
+                    )}
 
                 </section>
 
@@ -132,6 +212,7 @@ function App() {
         </div>
 
     );
+
 }
 
 export default App;
