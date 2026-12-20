@@ -1,0 +1,31 @@
+.card {
+  border: 1px solid var(--border-color);
+  padding: var(--spacing-medium);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  background-color: var(--card-background);
+  color: var(--text-color);
+}
+
+.card h2 {
+  font-size: var(--font-large);
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: var(--font-small);
+  margin-bottom: 8px;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--primary-color);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
